@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a4a #0a0a0f;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2a2a4a;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: rgba(240, 192, 64, 0.3);
+    color: #f0c040;
+  }
+}
+
+@layer components {
+  .tier-row {
+    @apply flex items-stretch gap-2 border-b border-white/5 last:border-0;
+    min-height: 100px;
+  }
+
+  .tier-label {
+    @apply flex items-center justify-center font-display font-bold text-sm uppercase tracking-wider;
+    min-width: 200px;
+    writing-mode: horizontal-tb;
+  }
+
+  .game-card {
+    @apply relative cursor-grab active:cursor-grabbing rounded-lg overflow-hidden transition-all duration-200;
+    width: 90px;
+    height: 120px;
+  }
+
+  .game-card:hover {
+    @apply ring-2 ring-accent-gold/60 scale-105 z-10;
+  }
+
+  .game-card img {
+    @apply w-full h-full object-cover;
+  }
+
+  .game-card .overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 transition-opacity duration-200 flex items-end p-1.5;
+  }
+
+  .game-card:hover .overlay {
+    @apply opacity-100;
+  }
+
+  .game-card .overlay span {
+    @apply text-[10px] font-medium leading-tight line-clamp-2;
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 bg-accent-gold text-bg-primary font-display font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-bg-tertiary text-white/80 font-display font-medium rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-all duration-200 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply px-5 py-2.5 bg-red-600/20 text-red-400 font-display font-medium rounded-lg border border-red-500/30 hover:bg-red-600/30 transition-all duration-200 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-bg-primary border border-white/10 rounded-lg text-white placeholder-white/30 font-body focus:outline-none focus:border-accent-gold/50 focus:ring-1 focus:ring-accent-gold/20 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-bg-card border border-white/5 rounded-xl p-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stagger > * {
+    animation: fadeIn 0.4s ease-out both;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 50ms; }
+  .stagger > *:nth-child(3) { animation-delay: 100ms; }
+  .stagger > *:nth-child(4) { animation-delay: 150ms; }
+  .stagger > *:nth-child(5) { animation-delay: 200ms; }
+  .stagger > *:nth-child(6) { animation-delay: 250ms; }
+}
